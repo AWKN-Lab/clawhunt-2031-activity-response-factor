@@ -1,0 +1,89 @@
+PY=python3.12 (Python 3.12.3)
+未找到能 import pytest 的解释器，尝试建本地 venv 并安装依赖...
+Collecting pytest>=7.0 (from -r requirements.txt (line 1))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest>=7.0->-r requirements.txt (line 1))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest>=7.0->-r requirements.txt (line 1))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=7.0->-r requirements.txt (line 1))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=7.0->-r requirements.txt (line 1))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+TEST_PY=.venv/bin/python (pytest 9.2.0)
+=== 1/3 自测 pytest ===
+...............................................                          [100%]
+47 passed in 0.06s
+=== 2/3 变异自证 ===
+__init__.py sha256 before: f6e99229ad58223a919e21676c7b7e0d35434e2e0d61af13446649eee2cf00fc
+=== PHASE A: 原样全量 pytest ===
+...............................................                          [100%]
+47 passed in 0.06s
+PHASE A exit=0
+=== PHASE B M1: 变异（P90 封顶取消）跑 P90 封顶测试 ===
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_normalize_p90_above_cap_is_capped_at_one _________________
+
+    def test_normalize_p90_above_cap_is_capped_at_one():
+>       assert normalize_p90(90, SITE["active_days_90d"]) == pytest.approx(1.0)
+E       assert 1.6216216216216215 == 1.0 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 1.6216216216216215
+E         Expected: 1.0 ± 1.0e-06
+
+tests/test_ac.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac.py::test_normalize_p90_above_cap_is_capped_at_one - asse...
+1 failed in 0.10s
+变异相 exit=1
+变异相确认：目标测试因目标断言变红（test_normalize_p90_above_cap_is_capped_at_one）
+=== PHASE B M2: 变异（贝叶斯先验 0.5 改 0.0）跑 0 次样本测试 ===
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_bayesian_zero_samples_is_prior ______________________
+
+    def test_bayesian_zero_samples_is_prior():
+        # 0 次样本：(0 + 0.5*5) / (0 + 5) = 0.5
+>       assert bayesian_response_rate(0, 0) == pytest.approx(0.5)
+E       assert 0.0 == 0.5 ± 5.0e-07
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 0.5 ± 5.0e-07
+
+tests/test_ac.py:74: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac.py::test_bayesian_zero_samples_is_prior - assert 0.0 == ...
+1 failed in 0.15s
+变异相 exit=1
+变异相确认：目标测试因目标断言变红（test_bayesian_zero_samples_is_prior）
+=== PHASE C: 原样全量 pytest 再跑一遍 ===
+...............................................                          [100%]
+47 passed in 0.05s
+PHASE C exit=0
+__init__.py sha256 after: f6e99229ad58223a919e21676c7b7e0d35434e2e0d61af13446649eee2cf00fc
+MUTATION CHECK: PASS
+=== 3/3 核对 MANIFEST ===
+ACCEPTANCE-EVIDENCE.md: OK
+README.md: OK
+conftest.py: OK
+evidence/mutation-20261127.log: OK
+evidence/pytest-20261127.log: OK
+requirements.txt: OK
+scripts/make_manifest.py: OK
+scripts/mutation_check.py: OK
+setup.sh: OK
+src/match_factor/__init__.py: OK
+tests/fixtures.json: OK
+tests/test_ac.py: OK
+tests/test_fixtures.py: OK
+SELFTEST: PASS
